@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Resume Hub Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<h2>📄 Resume Hub</h2>
+
+<input id="search" placeholder="Search resumes...">
+
+<select id="filter">
+<option value="all">All Roles</option>
+<option value="Developer">Developer</option>
+<option value="Designer">Designer</option>
+<option value="Analyst">Analyst</option>
+</select>
+
+<button onclick="show('home')">🏠 Home</button>
+<button onclick="show('saved')">⭐ Saved</button>
+<button onclick="show('guide')">📘 Guide</button>
+<button onclick="show('job')">💼 Job Guide</button>
+<button onclick="show('upload')">📤 Upload</button>
+
+<button onclick="toggleDark()">🌙 Dark Mode</button>
+</aside>
+
+<!-- MAIN -->
+<main>
+
+<!-- HOME -->
+<section id="home" class="page">
+<div class="hero">
+<h1>🚀 Resume Hub Pro</h1>
+<p>Click name to view resume</p>
+</div>
+
+<div id="stats"></div>
+
+<h2>🔥 Resume Feed</h2>
+
+<div class="statsBox">
+✨ Explore Top Talent | Save Profiles | Build Your Network
+</div>
+
+
+<div id="list"></div>
+<div class="guideCard">
+
+<h3>📘 Resume Guidelines</h3>
+
+<ul>
+<li>✔ Keep your resume short (1 page recommended)</li>
+<li>✔ Use clean and simple design</li>
+<li>✔ Add real projects with explanation</li>
+<li>✔ Highlight skills relevant to job</li>
+<li>✔ Use professional email ID</li>
+<li>✔ Add GitHub / portfolio link</li>
+<li>✔ Avoid spelling mistakes</li>
+<li>✔ Use action words (Built, Created, Designed)</li>
+<li>✔ Tailor resume for each job</li>
+<li>✔ Keep formatting consistent</li>
+</ul>
+
+</div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page hidden">
+<button onclick="show('home')">⬅ Back</button>
+<div id="profileBox"></div>
+</section>
+
+<!-- SAVED -->
+<section id="saved" class="page hidden">
+<button onclick="show('home')">⬅ Back</button>
+<div id="savedBox"></div>
+</section>
+
+<!-- GUIDE -->
+<section id="guide" class="page hidden">
+<button onclick="show('home')">⬅ Back</button>
+<div class="box">
+<h3>📘 Resume Writing Guide (10 Rules)</h3>
+
+✔ 1. Keep your resume 1 page short and clean.<br><br>
+
+✔ 2. Use simple fonts like Arial or Segoe UI.<br><br>
+
+✔ 3. Add only relevant skills (don’t overload).<br><br>
+
+✔ 4. Mention real projects with clear description.<br><br>
+
+✔ 5. Use action words like: Built, Designed, Created.<br><br>
+
+✔ 6. Add GitHub or portfolio link if possible.<br><br>
+
+✔ 7. Tailor resume for each job role.<br><br>
+
+✔ 8. Avoid grammar mistakes and typos.<br><br>
+
+✔ 9. Add education + achievements clearly.<br><br>
+
+✔ 10. Keep design clean, minimal, and professional.<br><br>
+
+</div>
+</section>
+
+<!-- JOB -->
+<section id="job" class="page hidden">
+<button onclick="show('home')">⬅ Back</button>
+<div class="box">
+
+<h3>💼 Job Getting Guide (Complete Roadmap)</h3>
+
+<br>
+
+<h4>📌 1. ATS-Friendly Resume</h4>
+✔ Use simple format (no heavy design)<br>
+✔ Add keywords from job description<br>
+✔ Avoid tables & graphics<br><br>
+
+<h4>📌 2. LinkedIn Optimization</h4>
+✔ Professional profile photo<br>
+✔ Strong headline (Developer | Designer | Analyst)<br>
+✔ Add projects in “Featured” section<br>
+✔ Stay active (post projects & achievements)<br><br>
+
+<h4>📌 3. Where to Apply</h4>
+✔ LinkedIn Jobs<br>
+✔ Indeed<br>
+✔ Naukri.com<br>
+✔ Internshala (for freshers)<br><br>
+
+<h4>📌 4. Networking</h4>
+✔ Connect with recruiters daily<br>
+✔ Join tech groups<br>
+✔ Ask for referrals politely<br><br>
+
+<h4>📌 5. GitHub / Portfolio</h4>
+✔ Upload all projects on GitHub<br>
+✔ Add README file properly<br>
+✔ Deploy projects (Netlify / Vercel)<br><br>
+
+<h4>📌 6. Interview Preparation</h4>
+✔ Practice DSA basics<br>
+✔ Prepare HR questions<br>
+✔ Revise projects deeply<br><br>
+
+<h4>📌 7. Common Mistakes</h4>
+❌ Copy-paste resume<br>
+❌ No project explanation<br>
+❌ No customization for job<br><br>
+
+<h4>📌 8. Skills Improvement</h4>
+✔ Learn HTML, CSS, JS<br>
+✔ Learn frameworks (React / Node)<br>
+✔ Practice daily coding<br><br>
+
+<h4>📌 9. Portfolio Importance</h4>
+✔ Shows real skills<br>
+✔ Increases selection chance<br>
+✔ Makes you stand out<br><br>
+
+<h4>📌 10. Consistency Rule</h4>
+✔ Apply daily minimum 10 jobs<br>
+✔ Improve resume weekly<br>
+✔ Keep learning continuously<br><br>
+
+</div>
+</section>
+
+<!-- UPLOAD -->
+<section id="upload" class="page hidden">
+<button onclick="show('home')">⬅ Back</button>
+
+<div class="box">
+
+<h3>📤 Upload / Create Resume</h3>
+
+<!-- BASIC DETAILS -->
+<input id="name" placeholder="Full Name">
+<input id="role" placeholder="Job Role (Developer, Designer...)">
+<input id="skills" placeholder="Skills (comma separated)">
+<input id="edu" placeholder="Education">
+<input id="proj" placeholder="Projects">
+
+<br><br>
+
+<!-- EXTRA DETAILS (NEW) -->
+<input id="email" placeholder="Email ID">
+<input id="phone" placeholder="Phone Number">
+<input id="location" placeholder="Location">
+<input id="github" placeholder="GitHub Link">
+<input id="linkedin" placeholder="LinkedIn Link">
+
+<br><br>
+
+<!-- EXPERIENCE -->
+<textarea id="experience" placeholder="Work Experience (optional)" rows="3" style="width:100%;padding:10px;border-radius:8px;"></textarea>
+
+<br><br>
+
+<!-- ACTION -->
+<button onclick="add()">➕ Save Resume</button>
+
+<hr>
+
+<h4>📁 Upload Resume File</h4>
+<input type="file" id="fileInput">
+<button onclick="uploadFile()">📂 Upload JSON Resume</button>
+
+<br><br>
+
+<!-- INFO BOX -->
+<div class="uploadInfo">
+✔ Fill details to create resume<br>
+✔ Or upload JSON file<br>
+✔ Saved resumes will appear on Home<br>
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
